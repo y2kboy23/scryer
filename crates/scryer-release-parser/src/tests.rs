@@ -3560,6 +3560,7 @@ fn episode_titles_and_edition_tags_do_not_invent_release_groups() {
         "Show C (2005) - S02E01 - Pilot [WEBDL-1080p][EAC3 2.0][x264]",
         "Show C S02E01 [WEBDL-1080p][EAC3 2.0][x264][CAST]",
         "Show C S02E01 [WEBDL-1080p][EAC3 2.0][x264] {Diamond Edition}",
+        "Show C (2005) S02E01 Original Name (Translated Name)",
     ] {
         let analysis = analyze_release_for_target(release, &target);
         let candidate = analysis.best_candidate().expect("best candidate");

@@ -3100,7 +3100,11 @@ fn unit_can_be_release_group(unit: &ParseUnit, tokens: &[Token]) -> bool {
                     })
                 })
         }
-        UnitKind::BracketGroup(_) => {
+        // Only square brackets mark a release group away from the
+        // prefix position (handled above). Parenthesised and braced
+        // segments are title material — e.g. a translated episode
+        // title in parentheses — not groups.
+        UnitKind::BracketGroup(BracketKind::Square) => {
             let span_len = unit
                 .token_range
                 .end_token
