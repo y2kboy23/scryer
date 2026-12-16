@@ -1494,7 +1494,12 @@ export const MediaContentContainer = React.memo(function MediaContentContainer({
   );
 
   useOverviewWindowScrollRestoration({
-    enabled: shouldLoadCatalogTitles && effectiveViewMode === "poster",
+    enabled:
+      shouldLoadCatalogTitles &&
+      effectiveViewMode === "poster" &&
+      // A title page is not the list: restoring the grid offset there
+      // lands mid-page, past the hero.
+      !routeOverviewTitleId,
     ready: !titleLoading && visibleTitles.length > 0,
     storageKeySuffix: "window",
     // Narrow screens scroll the page instead of the grid.
@@ -1513,6 +1518,18 @@ export const MediaContentContainer = React.memo(function MediaContentContainer({
 
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [effectiveViewMode, shouldLoadCatalogTitles]);
+
+  // Narrow screens scroll the page, so opening a title keeps the list's
+  // scroll offset unless it is reset; the grid position is saved under its
+  // own path and still restores on the way back.
+  React.useLayoutEffect(() => {
+    if (!routeOverviewTitleId || typeof window === "undefined") {
+      return;
+    }
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+  }, [routeOverviewTitleId]);
 
   React.useEffect(() => {
     setSelectedTitleIds(new Set());
